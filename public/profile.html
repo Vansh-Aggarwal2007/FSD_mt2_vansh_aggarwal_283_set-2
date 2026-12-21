@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Profile</h1>
+    <p id="name">Loading...</p>
+    <p id="email"></p>
+    <button id="logout">Logout</button>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    const token = sessionStorage.getItem("token");
+    api("/profile", { headers: token ? { Authorization: "Bearer " + token } : {} }).then((user) => {
+      if (!user) return;
+      document.getElementById("name").textContent = "Name: " + user.name;
+      document.getElementById("email").textContent = "Email: " + user.email;
+    });
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("token");
+      location.href = "/login.html";
+    });
+  </script>
+</body>
+</html>

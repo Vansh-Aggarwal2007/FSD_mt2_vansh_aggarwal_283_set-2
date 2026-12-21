@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="code" id="code"></p>
+    <h2 id="title"></h2>
+    <p id="message"></p>
+    <p><a href="/login.html">Go to login</a> | <a href="/register.html">Go to register</a></p>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code") || "404";
+    const titles = { 400: "Bad Request", 401: "Unauthorized", 404: "Not Found", 409: "Conflict", 500: "Server Error" };
+    document.getElementById("code").textContent = code;
+    document.getElementById("title").textContent = titles[code] || "Error";
+    document.getElementById("message").textContent = params.get("message") || "This page does not exist";
+    if (code === "401") sessionStorage.removeItem("token");
+  </script>
+</body>
+</html>
